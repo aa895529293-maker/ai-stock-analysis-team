@@ -1,0 +1,8 @@
+# Web 界面依赖
+flask>=3.0
+
+# 数据源（K 线、财报）
+akshare>=1.12
+
+# 可选：把 data_adapters/ 换成 Tushare 真实接口时需要
+# tushare>=4.0
