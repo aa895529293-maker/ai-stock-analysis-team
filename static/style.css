@@ -1,0 +1,207 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0f1419;
+  color: #e6e6e6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+header {
+  background: #1a2332;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2a3a4a;
+}
+h1 { font-size: 20px; }
+.sub { font-size: 13px; color: #8a9bae; font-weight: normal; }
+main {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 0;
+  height: calc(100vh - 65px);
+}
+section { padding: 20px; overflow-y: auto; }
+.left { border-right: 1px solid #2a3a4a; background: #131a23; }
+.right { background: #0f1419; }
+h2 { font-size: 16px; margin-bottom: 16px; color: #a8c0d8; }
+
+form { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #8a9bae; }
+input, select {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  color: #e6e6e6;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+input:focus, select:focus { outline: none; border-color: #4a8bbf; }
+button {
+  background: #2d5a87;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+button:hover { background: #3a6ea3; }
+button:disabled { background: #3a4a5a; cursor: not-allowed; }
+button.mini { padding: 4px 10px; font-size: 12px; float: right; }
+
+/* LLM 配置区 */
+.llm-section {
+  background: #1a2332;
+  border: 1px solid #2a3a4a;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.llm-toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #a8c0d8;
+  cursor: pointer;
+}
+.llm-toggle input { width: auto; padding: 0; }
+.llm-key { gap: 4px; }
+.llm-key span { font-size: 12px; color: #8a9bae; }
+.hint-text { font-size: 11px; color: #6a7a8a; margin-top: 2px; }
+
+/* 折叠区 */
+.details {
+  margin-top: 20px;
+  background: #0a0e13;
+  border: 1px solid #1a2332;
+  border-radius: 4px;
+  padding: 0;
+}
+.details summary {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #8a9bae;
+  font-size: 12px;
+  user-select: none;
+}
+.details summary:hover { color: #a8c0d8; }
+.log {
+  padding: 12px;
+  font-size: 11px;
+  font-family: "Consolas", "Monaco", monospace;
+  color: #b0c0d0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 300px;
+  overflow-y: auto;
+  border-top: 1px solid #1a2332;
+}
+
+/* 报告列表 */
+.report-list { list-style: none; margin-bottom: 20px; }
+.report-list li {
+  padding: 8px 12px;
+  background: #1a2332;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.report-list li:hover { background: #233344; }
+.report-list li.active { border-left-color: #4a8bbf; background: #233344; }
+.report-list .name { font-family: "Consolas", monospace; font-size: 12px; }
+.report-list .meta { font-size: 11px; color: #6a7a8a; margin-top: 2px; }
+
+/* 结果预览 */
+.preview { min-height: 300px; }
+.hint { color: #6a7a8a; font-style: italic; padding: 40px 20px; text-align: center; }
+
+/* 顶部状态卡片 */
+.result-card {
+  background: linear-gradient(135deg, #1a2332 0%, #233344 100%);
+  border: 1px solid #2a3a4a;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.result-card .name-block .name { font-size: 20px; font-weight: 600; color: #e6e6e6; }
+.result-card .name-block .code { font-size: 12px; color: #8a9bae; font-family: "Consolas", monospace; margin-left: 8px; }
+.result-card .name-block .meta { font-size: 12px; color: #8a9bae; margin-top: 4px; }
+.result-card .status { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.result-card .status.ok { background: #1d4a35; color: #5fdca0; }
+.result-card .status.warn { background: #4a3a1d; color: #dca85f; }
+.result-card .status.error { background: #4a1d1d; color: #dc5f5f; }
+.result-card .status.mock { background: #2a3a4a; color: #a8c0d8; }
+
+/* 核心块卡片 */
+.core-blocks { display: flex; flex-direction: column; gap: 12px; }
+.core-block {
+  background: #131a23;
+  border: 1px solid #1a2332;
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+.core-block .title {
+  font-size: 13px;
+  color: #4a8bbf;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.core-block .body { font-size: 14px; color: #d0d8e0; line-height: 1.7; }
+.core-block .placeholder { color: #6a7a8a; font-style: italic; }
+
+/* LLM 降级提示 */
+.llm-fallback {
+  background: #3a2a1d;
+  border: 1px solid #5f4a3a;
+  color: #dca85f;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.llm-fallback.error {
+  background: #4a1d1d;
+  border-color: #5f3a3a;
+  color: #dc5f5f;
+}
+
+/* 操作建议色块 */
+.decision { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.decision .badge {
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 6px;
+}
+.decision .badge.BUY { background: #1d4a35; color: #5fdca0; }
+.decision .badge.SELL { background: #4a1d1d; color: #dc5f5f; }
+.decision .badge.HOLD { background: #3a3a1d; color: #dcc75f; }
+.decision .badge.BUY.low-confidence {
+  background: #2a2a2a;
+  color: #6a7a8a;
+  border: 1px dashed #5a6a7a;
+}
+.decision .confidence { font-size: 14px; color: #8a9bae; }
+.decision .confidence .val { color: #e6e6e6; font-size: 18px; font-weight: 600; }
+.decision .low-conf-warn {
+  font-size: 12px;
+  color: #dca85f;
+  margin-left: 8px;
+}
+
+/* 风险提示 */
+.warnings { background: #2a1d1d; border-color: #5f3a3a; }
+.warnings .title { color: #dc5f5f; }
+.warnings ul { padding-left: 20px; }
+.warnings li { color: #e0c0c0; font-size: 13px; margin: 4px 0; }
