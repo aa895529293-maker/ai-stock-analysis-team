@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>多智能体投研系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>多智能体投研系统 <span class="sub">· 6 人协作 · Web UI</span></h1>
+  </header>
+
+  <main>
+    <!-- 左:输入 + 折叠日志 -->
+    <section class="left">
+      <h2>运行分析</h2>
+      <form id="runForm">
+        <label>
+          股票 / ETF 代码
+          <input name="code" id="code" placeholder="600519 / 159272 / 510300" required>
+        </label>
+        <label>
+          场景
+          <select name="scenario" id="scenario">
+            <option>短线</option>
+            <option selected>中线</option>
+            <option>长线</option>
+          </select>
+        </label>
+        <label>
+          时间窗口
+          <input name="window" id="window" value="3个月" placeholder="3个月 / 1周 / 12个月">
+        </label>
+
+        <div class="llm-section">
+          <!-- 必填,不再有跳过 LLM 的开关 -->
+          <p class="hint-text" style="margin:0;color:#dca85f">⚠️ 本系统拒绝编造分析:无 API key 时直接拒绝运行。</p>
+          <label class="llm-key">
+            <span>MiniMax API Key</span>
+            <input type="password" id="apiKey" placeholder="必填,不接受空 key" autocomplete="off">
+            <small class="hint-text">仅本次使用,不保存</small>
+          </label>
+        </div>
+
+        <button type="submit" id="runBtn">运行</button>
+      </form>
+
+      <!-- 折叠:运行详情 -->
+      <details class="details">
+        <summary>运行详情</summary>
+        <pre id="log" class="log"></pre>
+      </details>
+    </section>
+
+    <!-- 右:报告列表 + 核心块渲染 -->
+    <section class="right">
+      <h2>分析结果 <button id="refreshBtn" class="mini">刷新列表</button></h2>
+      <ul id="reportList" class="report-list"></ul>
+      <div id="reportPreview" class="preview">
+        <p class="hint">点左侧任一报告查看分析结果</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
