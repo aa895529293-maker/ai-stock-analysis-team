@@ -36,10 +36,16 @@
           <!-- 必填,不再有跳过 LLM 的开关 -->
           <p class="hint-text" style="margin:0;color:#dca85f">⚠️ 本系统拒绝编造分析:无 API key 时直接拒绝运行。</p>
           <label class="llm-key">
-            <span>MiniMax API Key</span>
+            <span>API Key</span>
             <input type="password" id="apiKey" placeholder="必填,不接受空 key" autocomplete="off">
             <small class="hint-text">仅本次使用,不保存</small>
           </label>
+          <label class="llm-key">
+            <span>API 基础地址</span>
+            <input type="url" id="apiBaseUrl" value="https://api.minimaxi.com/v1" placeholder="https://api.example.com/v1">
+            <small class="hint-text">支持 OpenAI 兼容接口，模型会根据地址自动识别</small>
+          </label>
+          <div id="providerStatus" class="provider-status" role="status">正在识别 API 服务商...</div>
         </div>
 
         <button type="submit" id="runBtn">运行</button>
@@ -54,7 +60,19 @@
 
     <!-- 右:报告列表 + 核心块渲染 -->
     <section class="right">
-      <h2>分析结果 <button id="refreshBtn" class="mini">刷新列表</button></h2>
+      <div class="report-toolbar">
+        <h2>分析结果</h2>
+        <div class="report-actions">
+          <label class="select-all-reports" id="selectAllWrapper" hidden>
+            <input type="checkbox" id="selectAllReports">
+            <span>全选</span>
+          </label>
+          <button id="manageDeleteBtn" class="mini danger">删除报告</button>
+          <button id="cancelDeleteBtn" class="mini" hidden>取消</button>
+          <button id="deleteSelectedBtn" class="mini danger" hidden disabled>删除选中</button>
+          <button id="refreshBtn" class="mini">刷新列表</button>
+        </div>
+      </div>
       <ul id="reportList" class="report-list"></ul>
       <div id="reportPreview" class="preview">
         <p class="hint">点左侧任一报告查看分析结果</p>

@@ -264,11 +264,18 @@ def run_full_pipeline(
         filled["focus"] = _dflt(filled.get("debate_judge"))
 
     # === Step 5: L4 交易员
+    market_snapshot = json.dumps(
+        data_snapshot.get("kline_summary") or {},
+        ensure_ascii=False,
+        indent=2,
+    )
     trader_msgs = [
         {"role": "system", "content": _load_prompt("trader")},
         {"role": "user", "content": (
             f"## 任务\n为 {code} {scenario} {window} 给出具体执行计划。\n\n"
             f"## L3 裁决摘要\n{filled['focus']}\n\n"
+            f"## 行情数据快照\n```json\n{market_snapshot}\n```\n\n"
+            f"## L2 数据共识\n{_dflt(filled.get('consensus'))}\n\n"
             f"## 严格按你的输出格式输出。"
         )},
     ]
@@ -288,15 +295,28 @@ def run_full_pipeline(
 
 
 def _extract_section(text: str, name: str) -> str:
-    """从 L3 完整输出中提取 '### name' 段。"""
+    """从 L3 完整输出中提取指定标题段(兼容 ## / ### 和常见近义标题)。"""
+    aliases = {
+        "多头立论": ("多头立论", "多头观点", "看多理由", "看多"),
+        "空头反驳": ("空头反驳", "空头观点", "看空理由", "看空"),
+        "研究主管裁决": ("研究主管裁决", "最终裁决", "主管裁决", "最终结论"),
+    }.get(name, (name,))
+
     lines = text.split("\n")
     out = []
     capture = False
     for line in lines:
-        if line.strip().startswith("###") and name in line:
+        stripped = line.strip()
+        heading_title = ""
+        if stripped.startswith("#"):
+            heading_title = stripped.lstrip("#").strip(" *:：")
+
+        if heading_title and any(alias in heading_title for alias in aliases):
+            if capture:
+                break
             capture = True
             continue
-        if capture and (line.strip().startswith("###") or line.strip().startswith("##")):
+        if capture and heading_title:
             break
         if capture:
             out.append(line)

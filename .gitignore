@@ -1,32 +1,10 @@
 __pycache__/
 *.py[cod]
-*.egg-info/
-build/
-dist/
+*.pyc
+.env
+.env.local
 .venv/
 venv/
-env/
-
-# 测试与缓存
-.pytest_cache/
-.coverage
-htmlcov/
-.mypy_cache/
-.ruff_cache/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-
-# 系统
+*.log
 .DS_Store
 Thumbs.db
-
-# API key 与本地环境（务必不要提交）
-.env
-.env.*
-*.key
-*.pem
-secrets.json
-*.log

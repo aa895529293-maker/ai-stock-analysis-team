@@ -1,4 +1,5 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 body {
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   background: #0f1419;
@@ -49,6 +50,9 @@ button {
 button:hover { background: #3a6ea3; }
 button:disabled { background: #3a4a5a; cursor: not-allowed; }
 button.mini { padding: 4px 10px; font-size: 12px; float: right; }
+button.danger { background: #743d3d; }
+button.danger:hover { background: #8b4949; }
+button.danger:disabled { background: #3a3030; }
 
 /* LLM 配置区 */
 .llm-section {
@@ -73,6 +77,15 @@ button.mini { padding: 4px 10px; font-size: 12px; float: right; }
 .llm-key { gap: 4px; }
 .llm-key span { font-size: 12px; color: #8a9bae; }
 .hint-text { font-size: 11px; color: #6a7a8a; margin-top: 2px; }
+.provider-status {
+  border: 1px solid #2a3a4a;
+  color: #8a9bae;
+  background: #111923;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+.provider-status.ok { border-color: #246044; color: #5fdca0; }
+.provider-status.error { border-color: #633535; color: #dc7f7f; }
 
 /* 折叠区 */
 .details {
@@ -103,6 +116,34 @@ button.mini { padding: 4px 10px; font-size: 12px; float: right; }
 }
 
 /* 报告列表 */
+.report-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.report-toolbar h2 { margin: 0; }
+.report-actions { display: flex; align-items: center; gap: 8px; }
+.report-toolbar .mini { float: none; margin-top: 0; }
+.select-all-reports {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: #8a9bae;
+  font-size: 12px;
+  cursor: pointer;
+}
+.select-all-reports input,
+.report-check {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  accent-color: #4a8bbf;
+  cursor: pointer;
+}
 .report-list { list-style: none; margin-bottom: 20px; }
 .report-list li {
   padding: 8px 12px;
@@ -111,9 +152,14 @@ button.mini { padding: 4px 10px; font-size: 12px; float: right; }
   border-radius: 4px;
   cursor: pointer;
   border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .report-list li:hover { background: #233344; }
 .report-list li.active { border-left-color: #4a8bbf; background: #233344; }
+.report-list:not(.selection-mode) .report-check { display: none; }
+.report-list .report-main { flex: 1; min-width: 0; }
 .report-list .name { font-family: "Consolas", monospace; font-size: 12px; }
 .report-list .meta { font-size: 11px; color: #6a7a8a; margin-top: 2px; }
 
@@ -143,6 +189,14 @@ button.mini { padding: 4px 10px; font-size: 12px; float: right; }
 
 /* 核心块卡片 */
 .core-blocks { display: flex; flex-direction: column; gap: 12px; }
+.data-warning {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid #5f4a3a;
+  background: #3a2a1d;
+  color: #dca85f;
+  font-size: 12px;
+}
 .core-block {
   background: #131a23;
   border: 1px solid #1a2332;

@@ -177,7 +177,7 @@ def build_report(code: str, scenario: str, window: str, data: dict) -> str:
     s = data["sentiment"]
     k = data["kline"]
     fund_src = f.get("_data_source", "unknown")
-    sent_src = "akshare" if not s.get("_mock") else "mock"
+    sent_src = "akshare" if not s.get("_mock") else "模拟数据（真实接口未返回）"
     k_src = k.get("_data_source", "mock")
 
     snapshot = {
@@ -302,13 +302,9 @@ def _safe_dict(d: dict) -> dict:
     for k, v in d.items():
         if k.startswith("_") and k not in ("_mock", "_data_source"):
             continue
-        if d.get("_mock") and not k.startswith("_") and v is not None:
-            if isinstance(v, (int, float, str)):
-                out[k] = f"[MOCK 兜底] {v}"
-            else:
-                out[k] = v
-        else:
-            out[k] = v
+        out[k] = v
+    if d.get("_mock"):
+        out["_warning"] = "该数据块含模拟兜底字段，不能作为交易依据"
     return out
 
 
