@@ -9,7 +9,7 @@
 ## 界面
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Web UI" width="820">
+  <img src="https://cdn.jsdelivr.net/gh/mindtao/ai-stock-analysis-team@main/docs/screenshot.png" alt="Web UI" width="820">
 </p>
 
 左侧填「股票代码 / 场景 / 时间窗口」和 API Key，点运行，右侧实时看日志和自动生成的报告，
