@@ -9,7 +9,8 @@
 ## 界面
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/mindtao/ai-stock-analysis-team@main/docs/screenshot.png" alt="Web UI" width="820">
+  <!-- 图片地址锁定 commit：jsDelivr 对分支的缓存很长，换图后改这里才能立刻生效 -->
+  <img src="https://cdn.jsdelivr.net/gh/mindtao/ai-stock-analysis-team@8e36ed3/docs/screenshot.png" alt="Web UI" width="820">
 </p>
 
 左侧填「股票代码 / 场景 / 时间窗口」和 API Key，API 基础地址支持任意 OpenAI 兼容接口，
