@@ -12,8 +12,8 @@
   <img src="https://cdn.jsdelivr.net/gh/mindtao/ai-stock-analysis-team@main/docs/screenshot.png" alt="Web UI" width="820">
 </p>
 
-左侧填「股票代码 / 场景 / 时间窗口」和 API Key，点运行，右侧实时看日志和自动生成的报告，
-历史报告可回看。
+左侧填「股票代码 / 场景 / 时间窗口」和 API Key，API 基础地址支持任意 OpenAI 兼容接口，
+填完自动识别服务商与模型；点运行，右侧实时看日志和自动生成的报告，历史报告可批量勾选后删除。
 
 ## 分层架构
 
@@ -140,6 +140,8 @@ L4 交易员有 session 熔断（exit code 2），风险不达标时直接拦截
 ### 5. 工程细节
 
 - **零 SDK 依赖调 LLM**：用标准库 `urllib` 直接 POST OpenAI 兼容接口
+- **11 家服务商自动识别**：按 API 基础地址判断厂商与模型，覆盖 MiniMax / DeepSeek / OpenAI /
+  通义千问 / 智谱 / Kimi / OpenRouter / Groq / 硅基流动 / Mistral / xAI
 - **API key 不落盘**：每次调用传入，`.gitignore` 排除 `.env`
 - **子进程隔离**：Web UI 调 `run.py` 走子进程，避免 akshare 拉数据污染 Flask 状态
 - **路径穿越防护**：读报告前校验文件名不含 `/`、`\`、`..`
@@ -166,12 +168,14 @@ L4 交易员有 session 熔断（exit code 2），风险不达标时直接拦截
 ├── examples/
 │   ├── demo_run.md               # 完整手工跑通示例 + token 消耗实测
 │   └── report_template.md        # 报告模板
-├── reports/                      # 实际生成的报告（节选）
+├── reports/                      # 实际生成的报告（17 份）
+├── docs/screenshot.png           # Web UI 截图
 ├── static/                       # Web UI 静态资源
 ├── templates/index.html          # Web UI 页面
 ├── llm_orchestrator.py           # LLM 编排器（6 Agent 顺序调度 + 降级）
 ├── run.py                        # 数据拉取 + 报告生成
 ├── web.py                        # Flask Web 后端
+├── requirements.txt              # 依赖清单
 └── run.ps1                       # PowerShell 启动器（解决 GBK 乱码）
 ```
 
@@ -185,7 +189,8 @@ python web.py
 # 浏览器打开 http://127.0.0.1:5000
 ```
 
-左侧填「代码 / 场景 / 时间窗口」+ MiniMax API Key，点运行即可。
+左侧填「代码 / 场景 / 时间窗口」+ API Key，API 基础地址默认 MiniMax，可改成 DeepSeek / OpenAI 等
+任意 OpenAI 兼容地址，页面会自动识别服务商与模型，点运行即可。
 
 ### 命令行
 
@@ -201,8 +206,9 @@ python run.py 600519 贵州茅台 中线 3个月
 
 ## 报告样例
 
-`reports/` 下收录了 3 份真实产出的报告，覆盖个股与 ETF、短线与中长线场景。
-每份报告包含完整的数据快照（原始 JSON）、各层分析结论和最终交易计划。
+`reports/` 下收录了 17 份真实产出的报告，覆盖 7 只标的与短线 / 中线 / 长线三种周期，
+个股和 ETF 两条链路都跑过。每份报告包含行情数据快照（原始 JSON）、L2 数据共识、
+各层分析结论和最终交易计划。
 
 ## 团队规模演进
 
